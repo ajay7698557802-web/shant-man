@@ -3,19 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>આધ્યાત્મિક દુનિયા — શાંત મન</title>
+  <title>શાંત મન — ભગવાન બુદ્ધ અને જીવન વિચાર</title>
   <style>
     :root {
-      --bg-deep: #060b19;
-      --bg-mid: #0c1733;
-      --card-bg: rgba(11, 21, 46, 0.84);
-      --card-solid: #0d1836;
-      --gold: #f5c451;
-      --gold-bright: #ffe082;
-      --gold-border: rgba(245, 196, 81, 0.48);
-      --gold-glow: rgba(245, 196, 81, 0.24);
-      --text: #f8fafc;
-      --muted: #cbd5e1;
+      --bg: #05070e;
+      --surface: rgba(15, 20, 38, 0.72);
+      --surface-hover: rgba(23, 31, 58, 0.9);
+      --line: rgba(148, 163, 184, 0.16);
+      --violet: #a78bfa;
+      --cyan: #38bdf8;
+      --amber: #fbbf24;
+      --ink: #f8fafc;
+      --sub: #9fb0c9;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -23,77 +22,87 @@
     body {
       min-height: 100vh;
       font-family: system-ui, -apple-system, "Noto Sans Gujarati", sans-serif;
-      background:
-        radial-gradient(circle at 72% 14%, rgba(251, 191, 36, 0.22), transparent 36%),
-        radial-gradient(circle at 20% 25%, rgba(37, 99, 235, 0.26), transparent 45%),
-        radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.16), transparent 45%),
-        linear-gradient(180deg, #070d1f 0%, #0a142e 50%, #060a17 100%);
-      color: var(--text);
+      background-color: var(--bg);
+      color: var(--ink);
       overflow-x: hidden;
     }
 
-    .wrap {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 14px 14px 42px;
+    /* Fresh Ambient Glow */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 14% 18%, rgba(139, 92, 246, 0.24), transparent 42%),
+        radial-gradient(circle at 86% 22%, rgba(56, 189, 248, 0.2), transparent 44%),
+        radial-gradient(circle at 50% 92%, rgba(251, 191, 36, 0.12), transparent 48%);
     }
 
-    /* Top Header */
-    .navbar {
+    .app {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 18px 16px 54px;
+    }
+
+    /* Minimal Top Header */
+    .header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
-      background: rgba(8, 15, 34, 0.82);
-      border: 1px solid var(--gold-border);
-      border-radius: 20px;
+      margin-bottom: 20px;
       padding: 12px 16px;
-      backdrop-filter: blur(14px);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-      margin-bottom: 16px;
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(18px);
     }
 
-    .brand {
+    .logo-wrap {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       cursor: pointer;
     }
 
-    .om-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
+    .logo-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
       display: grid;
       place-items: center;
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--gold-bright);
-      background: radial-gradient(circle, rgba(245, 196, 81, 0.26), rgba(15, 23, 42, 0.9));
-      border: 1.5px solid var(--gold);
-      box-shadow: 0 0 16px var(--gold-glow);
+      font-size: 20px;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.35), rgba(56, 189, 248, 0.28));
+      border: 1px solid rgba(255, 255, 255, 0.2);
     }
 
-    .brand-title {
+    .logo-title {
       font-size: 20px;
       font-weight: 800;
-      background: linear-gradient(90deg, #fff6d6, #f5c451);
+      background: linear-gradient(90deg, #ffffff, #c4b5fd, #7dd3fc);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .nav-pills {
+    .logo-sub {
+      font-size: 12px;
+      color: var(--sub);
+    }
+
+    .filter-row {
       display: flex;
-      align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
     }
 
-    .nav-pill {
-      background: rgba(15, 26, 54, 0.9);
-      color: #fef3c7;
-      border: 1px solid var(--gold-border);
+    .f-btn {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--sub);
+      border: 1px solid var(--line);
       border-radius: 999px;
       padding: 7px 14px;
       font-size: 13px;
@@ -102,359 +111,203 @@
       transition: all 0.2s ease;
     }
 
-    .nav-pill:hover, .nav-pill.active {
-      background: linear-gradient(135deg, #f5c451, #d97706);
-      color: #0b1120;
-      border-color: #fde68a;
+    .f-btn.active, .f-btn:hover {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.36), rgba(56, 189, 248, 0.28));
+      color: #ffffff;
+      border-color: rgba(167, 139, 250, 0.55);
     }
 
-    /* Hero Banner */
-    .hero {
-      position: relative;
-      border-radius: 26px;
-      padding: 28px 22px;
-      margin-bottom: 18px;
-      border: 1.5px solid var(--gold-border);
-      background:
-        radial-gradient(circle at 82% 35%, rgba(251, 191, 36, 0.34), rgba(217, 119, 6, 0.1) 32%, transparent 62%),
-        linear-gradient(135deg, rgba(11, 22, 52, 0.92), rgba(22, 37, 78, 0.86));
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 0 30px rgba(245, 196, 81, 0.12);
-      overflow: hidden;
-    }
-
-    .hero-grid {
+    /* First Page Hero with Bhagvan Buddha Photo */
+    .buddha-hero {
       display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
+      grid-template-columns: 240px 1fr;
+      gap: 24px;
       align-items: center;
-      gap: 16px;
+      padding: 24px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, rgba(18, 25, 48, 0.85), rgba(11, 16, 32, 0.88));
+      border: 1px solid rgba(167, 139, 250, 0.28);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(20px);
+      margin-bottom: 20px;
     }
 
-    @media (max-width: 640px) {
-      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+    @media (max-width: 680px) {
+      .buddha-hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 20px 18px;
+      }
     }
 
-    .blessing-chip {
+    .buddha-frame {
+      position: relative;
+      width: 220px;
+      height: 240px;
+      margin: 0 auto;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1.5px solid rgba(251, 191, 36, 0.42);
+      box-shadow: 0 0 36px rgba(139, 92, 246, 0.25), 0 14px 32px rgba(0, 0, 0, 0.55);
+      background: radial-gradient(circle at 50% 30%, rgba(251, 191, 36, 0.18), rgba(10, 15, 30, 0.96));
+    }
+
+    .buddha-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .buddha-caption {
       display: inline-block;
-      font-size: 13px;
+      font-size: 12.5px;
       color: #fde68a;
-      background: rgba(245, 196, 81, 0.14);
-      border: 1px solid var(--gold-border);
-      padding: 5px 14px;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      padding: 5px 13px;
       border-radius: 999px;
       margin-bottom: 12px;
     }
 
-    .hero-quote {
-      font-size: clamp(20px, 4vw, 27px);
-      font-weight: 700;
-      line-height: 1.65;
+    .buddha-hero h1 {
+      font-size: clamp(23px, 4.2vw, 31px);
+      line-height: 1.45;
       color: #ffffff;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    .lotus-divider {
+    .buddha-hero p {
+      font-size: 15.5px;
+      line-height: 1.85;
+      color: #d6dfef;
+      margin-bottom: 18px;
+    }
+
+    .cta-row {
       display: flex;
-      align-items: center;
-      justify-content: center;
       gap: 10px;
-      color: var(--gold);
-      font-size: 18px;
-      margin: 6px 0;
+      flex-wrap: wrap;
     }
 
-    .lotus-divider::before, .lotus-divider::after {
-      content: "";
-      height: 1.5px;
-      width: 65px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    @media (max-width: 680px) {
+      .cta-row { justify-content: center; }
     }
 
-    .halo-emblem {
-      width: 132px;
-      height: 132px;
-      margin: 0 auto;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: radial-gradient(circle, rgba(254, 240, 138, 0.35), rgba(245, 158, 11, 0.14) 55%, transparent 72%);
-      border: 2px dashed rgba(245, 196, 81, 0.55);
-      box-shadow: 0 0 40px rgba(245, 196, 81, 0.32);
-      font-size: 56px;
+    .primary-cta {
+      background: linear-gradient(135deg, #7c3aed, #0284c7);
+      color: #ffffff;
+      border: none;
+      border-radius: 16px;
+      padding: 12px 20px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(79, 70, 229, 0.35);
+      transition: transform 0.2s ease;
     }
 
-    /* Search Bar */
-    .search-bar {
+    .primary-cta:hover { transform: translateY(-2px); }
+
+    /* Search Input */
+    .search-wrap {
+      margin-bottom: 20px;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 13px 18px;
+      font-size: 15px;
+      color: var(--ink);
+      outline: none;
+      backdrop-filter: blur(16px);
+    }
+
+    .search-wrap input::placeholder { color: #7e8fa9; }
+    .search-wrap input:focus { border-color: rgba(56, 189, 248, 0.55); }
+
+    /* Section Label */
+    .section-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: #f1f5f9;
+      margin-bottom: 14px;
       display: flex;
       align-items: center;
       gap: 8px;
-      background: rgba(9, 17, 38, 0.9);
-      border: 1.5px solid var(--gold-border);
-      border-radius: 999px;
-      padding: 6px 8px 6px 16px;
-      margin-bottom: 18px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
     }
 
-    .search-bar input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: #ffffff;
-      font-size: 14.5px;
-      min-width: 0;
-    }
-
-    .search-bar input::placeholder { color: #94a3b8; }
-
-    .search-btn {
-      background: linear-gradient(135deg, #fde047, #eab308);
-      color: #0f172a;
-      border: none;
-      border-radius: 999px;
-      padding: 9px 20px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    /* 6 Icon Boxes Grid */
-    .quick-grid {
+    /* Topic Cards */
+    .cards {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 10px;
-      margin-bottom: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      margin-bottom: 28px;
     }
 
-    @media (max-width: 720px) {
-      .quick-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-
-    .q-box {
-      background: linear-gradient(180deg, rgba(16, 30, 66, 0.92), rgba(9, 17, 38, 0.94));
-      border: 1.5px solid var(--gold-border);
-      border-radius: 18px;
-      padding: 14px 8px;
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    .q-box:hover {
-      transform: translateY(-3px);
-      border-color: var(--gold-bright);
-      box-shadow: 0 10px 24px var(--gold-glow);
-    }
-
-    .q-icon {
-      font-size: 26px;
-      margin-bottom: 6px;
-      display: block;
-    }
-
-    .q-label {
-      font-size: 13px;
-      font-weight: 700;
-      color: #f8fafc;
-      line-height: 1.35;
-    }
-
-    /* Section Title */
-    .sec-head {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .sec-head h2 {
-      font-size: 24px;
-      font-weight: 800;
-      color: #ffffff;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
-    }
-
-    .sec-line {
-      height: 1.5px;
-      width: 60px;
-      background: linear-gradient(90deg, transparent, var(--gold));
-    }
-
-    .sec-line.right {
-      background: linear-gradient(90deg, var(--gold), transparent);
-    }
-
-    /* 3 Topic Cards */
-    .topics-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-
-    @media (max-width: 760px) {
-      .topics-grid { grid-template-columns: 1fr; }
-    }
-
-    .t-card {
-      position: relative;
-      border-radius: 22px;
-      padding: 18px;
-      border: 1.5px solid var(--gold-border);
-      background: linear-gradient(165deg, rgba(16, 31, 68, 0.94), rgba(8, 15, 34, 0.96));
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 22px 20px;
+      backdrop-filter: blur(18px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
       cursor: pointer;
-      transition: transform 0.22s ease, border-color 0.22s ease;
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
     }
 
-    .t-card:hover {
+    .card:hover {
       transform: translateY(-4px);
-      border-color: var(--gold-bright);
+      border-color: rgba(167, 139, 250, 0.5);
+      background: var(--surface-hover);
     }
 
-    .t-badge {
+    .tag {
       display: inline-block;
       font-size: 12px;
       font-weight: 700;
-      color: #fde68a;
-      background: rgba(245, 196, 81, 0.14);
-      border: 1px solid var(--gold-border);
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       margin-bottom: 10px;
     }
 
-    .t-card h3 {
-      font-size: 21px;
-      font-weight: 800;
+    .tag-1 { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border: 1px solid rgba(125, 211, 252, 0.25); }
+    .tag-2 { background: rgba(251, 191, 36, 0.14); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.28); }
+    .tag-3 { background: rgba(167, 139, 250, 0.16); color: #ddd6fe; border: 1px solid rgba(196, 181, 253, 0.28); }
+
+    .card h3 {
+      font-size: 19px;
       color: #ffffff;
       margin-bottom: 8px;
     }
 
-    .t-card p {
+    .card p {
       font-size: 14.5px;
-      line-height: 1.7;
-      color: #dbeafe;
+      line-height: 1.75;
+      color: var(--sub);
     }
 
-    .t-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 6px;
-    }
-
-    .read-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: linear-gradient(135deg, #fde047, #f59e0b);
-      color: #0b1120;
+    .card-link {
       font-size: 13.5px;
-      font-weight: 800;
-      padding: 8px 15px;
-      border-radius: 999px;
-      border: none;
-      cursor: pointer;
-    }
-
-    .t-art {
-      font-size: 32px;
-      filter: drop-shadow(0 0 10px rgba(245, 196, 81, 0.4));
-    }
-
-    /* Bottom Quote Banner */
-    .bottom-quote {
-      text-align: center;
-      padding: 22px 18px;
-      border-radius: 24px;
-      border: 1.5px solid var(--gold-border);
-      background:
-        radial-gradient(circle at 20% 70%, rgba(244, 114, 182, 0.16), transparent 40%),
-        radial-gradient(circle at 80% 30%, rgba(251, 191, 36, 0.16), transparent 45%),
-        rgba(9, 17, 38, 0.9);
-      margin-bottom: 16px;
-    }
-
-    .bottom-quote p {
-      font-size: clamp(17px, 3.5vw, 22px);
       font-weight: 700;
-      line-height: 1.65;
-      color: #ffffff;
-      margin-bottom: 8px;
+      color: #93c5fd;
     }
 
-    .om-footer {
-      color: var(--gold-bright);
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: 2px;
-    }
+    /* Reader Screen */
+    .reader { display: none; }
+    .reader.active { display: block; }
+    .home.hidden { display: none; }
 
-    /* Footer */
-    .footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      background: rgba(7, 13, 29, 0.92);
-      border: 1px solid var(--gold-border);
-      border-radius: 20px;
-      padding: 14px 18px;
-    }
-
-    .f-left strong {
-      display: block;
-      font-size: 16px;
-      color: var(--gold-bright);
-    }
-
-    .f-left span {
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
-    .jsk-btn {
-      background: linear-gradient(135deg, #fde047, #f59e0b);
-      color: #0f172a;
-      font-weight: 800;
-      font-size: 14px;
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: none;
-    }
-
-    /* Reader View */
-    .reader-view {
-      display: none;
-    }
-    .reader-view.active {
-      display: block;
-    }
-    .home-view.hidden {
-      display: none;
-    }
-
-    .reader-card {
-      background: rgba(11, 21, 46, 0.92);
-      border: 1.5px solid var(--gold-border);
-      border-radius: 26px;
-      padding: 26px 22px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
-    }
-
-    .back-home {
-      background: rgba(15, 26, 54, 0.95);
-      color: #fde68a;
-      border: 1px solid var(--gold-border);
+    .back {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
       border-radius: 14px;
       padding: 10px 16px;
       font-size: 14px;
@@ -463,262 +316,261 @@
       margin-bottom: 16px;
     }
 
-    .reader-card h1 {
-      font-size: clamp(24px, 4.5vw, 32px);
+    .article {
+      background: var(--surface);
+      border: 1px solid rgba(167, 139, 250, 0.3);
+      border-radius: 28px;
+      padding: 28px 22px;
+      backdrop-filter: blur(20px);
+    }
+
+    .article h1 {
+      font-size: clamp(23px, 4.4vw, 31px);
       color: #ffffff;
       margin: 10px 0 18px;
     }
 
-    .reader-card p {
+    .article p {
       font-size: 17px;
       line-height: 2;
-      color: #e2e8f0;
+      color: #e4eaf5;
       margin-bottom: 16px;
       text-indent: 14px;
     }
 
-    .reader-note {
+    .takeaway {
       margin-top: 18px;
       padding: 16px 18px;
       border-radius: 18px;
-      background: rgba(245, 196, 81, 0.12);
-      border: 1px solid var(--gold-border);
-      color: #fef3c7;
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid rgba(196, 181, 253, 0.28);
+      color: #f3e8ff;
       font-size: 16px;
       line-height: 1.85;
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <!-- Top Bar -->
-    <header class="navbar">
-      <div class="brand" id="goHomeBrand">
-        <div class="om-icon">ॐ</div>
-        <div class="brand-title">આધ્યાત્મિક દુનિયા</div>
+  <div class="bg-glow"></div>
+
+  <div class="app">
+    <header class="header">
+      <div class="logo-wrap" id="brandHome">
+        <div class="logo-badge">☸</div>
+        <div>
+          <div class="logo-title">શાંત મન</div>
+          <div class="logo-sub">ભગવાન તમારી મનોકામના પૂર્ણ કરે</div>
+        </div>
       </div>
 
-      <div class="nav-pills">
-        <button type="button" class="nav-pill active" data-filter="all">બધા વિષય</button>
-        <button type="button" class="nav-pill" data-filter="childhood">બાળપણ</button>
-        <button type="button" class="nav-pill" data-filter="bhakti">ભક્તિ</button>
-        <button type="button" class="nav-pill" data-filter="gyan">જ્ઞાન / અઘોર</button>
+      <div class="filter-row">
+        <button type="button" class="f-btn active" data-cat="all">બધા</button>
+        <button type="button" class="f-btn" data-cat="childhood">બાળપણ</button>
+        <button type="button" class="f-btn" data-cat="bhakti">ભક્તિ</button>
+        <button type="button" class="f-btn" data-cat="aghor">અઘોરપંથ</button>
       </div>
     </header>
 
     <!-- HOME VIEW -->
-    <div class="home-view" id="homeView">
-      <!-- Hero Banner -->
-      <section class="hero">
-        <div class="hero-grid">
-          <div>
-            <div class="blessing-chip">🪔 ભગવાન તમારી મનોકામના પૂર્ણ કરે</div>
-            <div class="hero-quote">
-              “ મન શાંત હોય તો જીવનમાં સુખ આવે, અને મન શુદ્ધ હોય તો જીવનમાં પ્રકાશ આવે. ”
-            </div>
-            <div class="lotus-divider">🪷</div>
-          </div>
-          <div>
-            <div class="halo-emblem" aria-hidden="true">🕉️</div>
+    <main class="home" id="homeView">
+      <section class="buddha-hero">
+        <div class="buddha-frame">
+          <!-- જો ~/shanti-web/buddha.jpg મુકો તો તે દેખાશે, નહીંતર આ શાંત Buddha SVG દેખાશે -->
+          <img
+            src="buddha.jpg"
+            alt="ભગવાન બુદ્ધ"
+            onerror="this.replaceWith(createBuddhaSvg())"
+          />
+        </div>
+
+        <div>
+          <span class="buddha-caption">☸ કરુણા • મૌન • આંતરિક શાંતિ</span>
+          <h1>જેમ દીવો અંધારાને શાંતિથી ઓગાળે છે, તેમ શાંત મન દરેક ભારને હળવો કરે છે.</h1>
+          <p>
+            ભગવાન બુદ્ધની શાંત મુદ્રા અને કરુણાની જેમ — ઉતાવળ કે અવાજ વગર, બસ થોડી ક્ષણ શ્વાસ લઈને પોતાની અંદરની શાંતિમાં પાછા ફરવાની આ એક નાનકડી જગ્યા.
+          </p>
+          <div class="cta-row">
+            <button type="button" class="primary-cta" id="startReadingBtn">અનુક્રમણિકા વાંચો →</button>
           </div>
         </div>
       </section>
 
-      <!-- Search Bar -->
-      <div class="search-bar">
-        <span>🔍</span>
-        <input type="search" id="searchInput" placeholder="અહીં શોધો... (જેમ કે બાળપણ, ભક્તિ, જ્ઞાન વગેરે)" />
-        <button type="button" class="search-btn" id="searchBtn">શોધો</button>
+      <div class="search-wrap">
+        <input type="search" id="searchBox" placeholder="વિષય શોધો... (બાળપણ, ભક્તિ, અઘોરપંથ)" />
       </div>
 
-      <!-- 6 Spiritual Category Boxes -->
-      <section class="quick-grid">
-        <div class="q-box" data-open="2">
-          <span class="q-icon">📖</span>
-          <span class="q-label">વાંચનની આરતી</span>
-        </div>
-        <div class="q-box" data-open="2">
-          <span class="q-icon">🎵</span>
-          <span class="q-label">ભજન સંકલન</span>
-        </div>
-        <div class="q-box" data-open="1">
-          <span class="q-icon">🪔</span>
-          <span class="q-label">યાદોની કથા</span>
-        </div>
-        <div class="q-box" data-open="2">
-          <span class="q-icon">ॐ</span>
-          <span class="q-label">મંત્ર જાપ</span>
-        </div>
-        <div class="q-box" data-open="3">
-          <span class="q-icon">🛕</span>
-          <span class="q-label">અઘોર દર્શન</span>
-        </div>
-        <div class="q-box" data-open="3">
-          <span class="q-icon">🧘</span>
-          <span class="q-label">પ્રેરણાદાયક વિચાર</span>
-        </div>
-      </section>
-
-      <!-- Vishay Suchi -->
-      <div class="sec-head">
-        <span class="sec-line"></span>
-        <h2>🪷 વિષય સૂચિ 🪷</h2>
-        <span class="sec-line right"></span>
-      </div>
-
-      <section class="topics-grid" id="topicsGrid"></section>
-
-      <!-- Bottom Quote -->
-      <section class="bottom-quote">
-        <p>“સાચો સુખ એ છે, મનમાં શાંતિ અને જીવનમાં ભગવાનનો સાથ.”</p>
-        <div class="om-footer">॥ ॐ ॥</div>
-      </section>
-
-      <!-- Footer -->
-      <footer class="footer">
-        <div class="f-left">
-          <strong>🪷 આધ્યાત્મિક દુનિયા</strong>
-          <span>આત્માની શાંતિ માટે...</span>
-        </div>
-        <button type="button" class="jsk-btn">💛 જય શ્રી કૃષ્ણ</button>
-      </footer>
-    </div>
+      <div class="section-title" id="indexHeading">અનુક્રમણિકા</div>
+      <section class="cards" id="cardsContainer"></section>
+    </main>
 
     <!-- READER VIEW -->
-    <div class="reader-view" id="readerView">
-      <button type="button" class="back-home" id="backHomeBtn">← મુખ્ય પાનું (વિષય સૂચિ)</button>
-      <article class="reader-card">
-        <span class="t-badge" id="rBadge"></span>
+    <section class="reader" id="readerView">
+      <button type="button" class="back" id="backBtn">← અનુક્રમણિકા પર પાછા જાઓ</button>
+      <article class="article">
+        <span class="tag" id="rTag"></span>
         <h1 id="rTitle"></h1>
-        <div id="rBody"></div>
-        <div class="reader-note" id="rNote"></div>
+        <div id="rParagraphs"></div>
+        <div class="takeaway" id="rTakeaway"></div>
       </article>
-    </div>
+    </section>
   </div>
 
   <script>
-    const TOPICS = [
+    function createBuddhaSvg() {
+      const svgNS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("viewBox", "0 0 240 260");
+      svg.setAttribute("width", "100%");
+      svg.setAttribute("height", "100%");
+      svg.setAttribute("role", "img");
+      svg.setAttribute("aria-label", "ભગવાન બુદ્ધ");
+      svg.innerHTML = `
+        <defs>
+          <radialGradient id="haloGrad" cx="50%" cy="38%" r="45%">
+            <stop offset="0%" stop-color="#fde68a" stop-opacity="0.65"/>
+            <stop offset="60%" stop-color="#f59e0b" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#0b1020" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="robeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fbbf24"/>
+            <stop offset="100%" stop-color="#d97706"/>
+          </linearGradient>
+        </defs>
+        <rect width="240" height="260" fill="#0b1124"/>
+        <circle cx="120" cy="96" r="78" fill="url(#haloGrad)"/>
+        <circle cx="120" cy="96" r="56" fill="none" stroke="rgba(253,230,138,0.35)" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <!-- Ushnisha & Head -->
+        <circle cx="120" cy="54" r="11" fill="url(#robeGrad)"/>
+        <ellipse cx="120" cy="84" rx="26" ry="30" fill="#f7c59f"/>
+        <!-- Calm Closed Eyes & Gentle Smile -->
+        <path d="M105 82 Q111 78 116 82" stroke="#3b2618" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path d="M124 82 Q129 78 135 82" stroke="#3b2618" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path d="M113 96 Q120 102 127 96" stroke="#7c4727" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <!-- Meditating Robe & Lotus Base -->
+        <path d="M74 176 Q82 122 120 118 Q158 122 166 176 Z" fill="url(#robeGrad)"/>
+        <ellipse cx="120" cy="184" rx="58" ry="18" fill="#f59e0b" opacity="0.9"/>
+        <path d="M68 184 Q92 160 120 182 Q148 160 172 184 Q148 202 120 192 Q92 202 68 184 Z" fill="#fde68a" opacity="0.85"/>
+      `;
+      return svg;
+    }
+
+    const ITEMS = [
       {
         id: 1,
         cat: "childhood",
-        badge: "વિષય • 01 • બાળપણ",
+        tag: "બાળપણ • 01",
+        tagClass: "tag-1",
         title: "આપણું બાળપણ",
-        sub: "નિર્દોષ દિવસો, રમતો, સાંજની હવા અને મનની એ સરળ ખુશી...",
-        art: "🌅",
-        paragraphs: [
+        summary: "નિર્દોષ દિવસો, રમતો, સાંજની હવા અને મનની એ સરળ ખુશી...",
+        body: [
           "આંખો સહેજ બંધ કરીએ અને સમયને થોડો પાછળ ફેરવીએ, તો એક એવી દુનિયા દેખાય છે જ્યાં ઘડિયાળના કાંટાની દોડ નહોતી, કાલે શું થશે તેની ચિંતા નહોતી, અને મન પર કોઈ અદ્રશ્ય ભાર પણ નહોતો. એ હતું આપણું બાળપણ — જ્યાં નાની-નાની વાતોમાં આખું આકાશ સમાઈ જતું.",
-          "સવાર પડતાં જ જાણે નવી રમતનો દરવાજો ખૂલી જતો. કોઈને જીતવાની કે હારવાની મોટી ગણતરી નહીં, બસ સાથે રમવાની મજા, દોડવાની હળવાશ, અને થાકીને પડ્યા પછી પણ ફરી ઊભા થવાની સહજ હિંમત.",
           "વરસાદના પહેલા છાંટા પડે ત્યારે માટીની જે સોડમ આવતી, કાગળની હોડી પાણીમાં તરતી મૂકતા જે આંખો ચમકતી, અને સાંજ પડતાં ઘરના આંગણામાં ચાલતી નિખાલસ વાતો — એ બધું આજે યાદ આવે ત્યારે જાણે અંદર ક્યાંક ઠંડો પવન વાય છે.",
           "આપણું બાળપણ ક્યાંય ગયું નથી — એ બસ આપણી અંદર શાંતિના એક ખૂણામાં સંતાઈને બેઠું છે. થોડી ક્ષણ શાંત થઈને બેસીએ, તો એ જ નાનકડું બાળક ફરી હાથ પકડીને કહે છે કે શ્વાસ લો, બધું ધીમે-ધીમે સરળ થઈ જશે."
         ],
-        note: "થોડી વાર શાંત રહીને વિચારો — તમારા બાળપણની કઈ એક નાની યાદ આજે પણ તમારા ચહેરા પર હળવું સ્મિત લાવી દે છે?"
+        takeaway: "તમારા બાળપણની કઈ એક નાની યાદ આજે પણ તમારા ચહેરા પર હળવું સ્મિત લાવી દે છે?"
       },
       {
         id: 2,
         cat: "bhakti",
-        badge: "વિષય • 02 • સાચી ભક્તિ",
+        tag: "સાચી ભક્તિ • 02",
+        tagClass: "tag-2",
         title: "હૃદયની શાંત પ્રાર્થના",
-        sub: "મનને સમર્પણ, અંદરની શાંતિ અને પ્રભુ પરનો નિર્મળ વિશ્વાસ...",
-        art: "🪔",
-        paragraphs: [
+        summary: "મનને સમર્પણ, અંદરની શાંતિ અને પ્રભુ પરનો નિર્મળ વિશ્વાસ...",
+        body: [
           "ભક્તિનો સાચો અર્થ ફક્ત હાથ જોડીને ઊભા રહેવું નથી, પણ અંદર ઊઠતી અશાંતિને શાંત કરીને પ્રભુના ચરણોમાં મનને સ્થિર કરવું છે. જ્યારે શબ્દો થાકી જાય અને વિચારોનો ભાર વધે, ત્યારે મૌન રહીને અંદરનો દીવો પ્રગટાવવો એ જ સાચી પ્રાર્થના છે.",
-          "આ દુનિયામાં ઘણા લોકો અંદરથી થાકેલા અને બોજ હેઠળ દબાયેલા હોય છે. થોડી ક્ષણ આંખો બંધ કરીને શ્વાસ પર ધ્યાન આપીએ, તો સમજાય છે કે દરેક તણાવનો ભાર આપણે એકલાએ માથે ઉપાડવાની જરૂર નથી.",
           "જે પરમ તત્ત્વ સર્વત્ર વસે છે, તેના પર વિશ્વાસ રાખીને મનને હળવું અને નિર્મળ રાખવું — એ જ ભક્તિની સાચી મીઠાશ છે."
         ],
-        note: "પ્રભુ, મારા મનને શાંતિ, વિશ્વાસ અને સ્થિરતા આપજે — જેથી દરેક પળમાં અંદરથી હળવાશ અનુભવાય."
+        takeaway: "પ્રભુ, મારા મનને શાંતિ, વિશ્વાસ અને સ્થિરતા આપજે — જેથી દરેક પળમાં અંદરથી હળવાશ અનુભવાય."
       },
       {
         id: 3,
-        cat: "gyan",
-        badge: "વિષય • 03 • જીવન દર્શન",
-        title: "જ્ઞાનની વાતો અને સ્થિર મન",
-        sub: "ભય અને ભેદભાવથી પર જઈને અંદરની શાંત સમજણ તરફ...",
-        art: "🌳",
-        paragraphs: [
-          "જ્યારે મન બહારની દોડધામમાં અટવાઈ જાય છે, ત્યારે નાની વાત પણ મોટો બોજ બની જાય છે. પરંતુ જ્યારે અંદર સમજણ અને સાક્ષીભાવ જાગે છે, ત્યારે જીવનના દરેક તડકા-છાંયડાને શાંતિથી જોવાની શક્તિ મળે છે.",
-          "અઘોર અને આધ્યાત્મિક દર્શનનો સરળ સાર એ જ છે કે મનને ડર, અહંકાર અને વ્યર્થ ચિંતાઓથી મુક્ત રાખવું. જે વસ્તુ આપણા હાથમાં નથી તેની સામે લડવાને બદલે અંદરથી શાંત અને સ્થિર રહેવું એ જ સાચું જ્ઞાન છે.",
-          "દરરોજ થોડી મિનિટો મૌન રહીને પોતાની અંદર ડોકિયું કરીએ, તો સમજાય છે કે સાચી શાંતિ બહાર નહીં, આપણી જ અંદર વસેલી છે."
+        cat: "aghor",
+        tag: "અઘોરપંથ • 03",
+        tagClass: "tag-3",
+        title: "ભય અને ભેદભાવથી પર સ્થિરતા",
+        summary: "મનની નિર્ભયતા, સમતા અને અંદરના શાંત સાક્ષીભાવની વાતો...",
+        body: [
+          "અઘોરપંથનું મૂળ તત્ત્વ બાહ્ય દેખાડા કે ભયમાં નહીં, પણ મનની નિર્ભયતા અને સમતામાં રહેલું છે. જ્યાં 'આ સારું અને આ ખરાબ' કે 'આ મારું અને આ પારકું' ના ભેદ ઓગળવા લાગે છે, ત્યાં મનનો ઘણો ભાર આપોઆપ ઓછો થાય છે.",
+          "જીવનમાં આવતા તડકા-છાંયડાથી અલિપ્ત રહીને અંદર એક શાંત સાક્ષી બનીને જોવું — એ જ અંદરની સાચી સ્થિરતા છે."
         ],
-        note: "આજનો બોધ: બહારની દુનિયા બદલાય કે ન બદલાય, અંદરનું મન શાંત રાખવું આપણા પોતાના હાથમાં છે."
+        takeaway: "જે વસ્તુને આપણે બદલી નથી શકતા, તેની સામે લડવાને બદલે અંદરથી સ્થિર રહેવું વધુ શક્તિ આપે છે."
       }
     ];
 
-    let activeFilter = "all";
-    let searchText = "";
+    let currentCat = "all";
+    let currentQuery = "";
 
-    const topicsGrid = document.getElementById("topicsGrid");
+    const cardsContainer = document.getElementById("cardsContainer");
     const homeView = document.getElementById("homeView");
     const readerView = document.getElementById("readerView");
 
-    function renderTopics() {
-      const q = searchText.trim().toLowerCase();
-      const list = TOPICS.filter(t => {
-        const okCat = activeFilter === "all" || t.cat === activeFilter;
-        const okQ = !q || t.title.toLowerCase().includes(q) || t.sub.toLowerCase().includes(q) || t.paragraphs.join(" ").toLowerCase().includes(q);
-        return okCat && okQ;
+    function renderCards() {
+      const q = currentQuery.trim().toLowerCase();
+      const filtered = ITEMS.filter(item => {
+        const matchCat = currentCat === "all" || item.cat === currentCat;
+        const matchQ = !q || item.title.toLowerCase().includes(q) || item.summary.toLowerCase().includes(q) || item.body.join(" ").toLowerCase().includes(q);
+        return matchCat && matchQ;
       });
 
-      topicsGrid.innerHTML = list.map(t => `
-        <article class="t-card" data-id="${t.id}">
+      cardsContainer.innerHTML = filtered.map(item => `
+        <article class="card" data-id="${item.id}">
           <div>
-            <span class="t-badge">${t.badge}</span>
-            <h3>${t.title}</h3>
-            <p>${t.sub}</p>
+            <span class="tag ${item.tagClass}">${item.tag}</span>
+            <h3>${item.title}</h3>
+            <p>${item.summary}</p>
           </div>
-          <div class="t-bottom">
-            <button type="button" class="read-pill">વાંચો હવે →</button>
-            <span class="t-art">${t.art}</span>
-          </div>
+          <div class="card-link">વાંચો →</div>
         </article>
-      `).join("") || `<p style="color:#fde68a;">કોઈ વિષય મળ્યો નથી.</p>`;
+      `).join("") || `<p style="color:#9fb0c9;">કોઈ વિષય મળ્યો નથી.</p>`;
 
-      topicsGrid.querySelectorAll(".t-card").forEach(card => {
-        card.addEventListener("click", () => openTopic(Number(card.dataset.id)));
+      cardsContainer.querySelectorAll(".card").forEach(el => {
+        el.addEventListener("click", () => openItem(Number(el.dataset.id)));
       });
     }
 
-    function openTopic(id) {
-      const item = TOPICS.find(x => x.id === id);
+    function openItem(id) {
+      const item = ITEMS.find(x => x.id === id);
       if (!item) return;
-      document.getElementById("rBadge").textContent = item.badge;
+      const tagEl = document.getElementById("rTag");
+      tagEl.className = `tag ${item.tagClass}`;
+      tagEl.textContent = item.tag;
       document.getElementById("rTitle").textContent = item.title;
-      document.getElementById("rBody").innerHTML = item.paragraphs.map(p => `<p>${p}</p>`).join("");
-      document.getElementById("rNote").textContent = item.note;
+      document.getElementById("rParagraphs").innerHTML = item.body.map(p => `<p>${p}</p>`).join("");
+      document.getElementById("rTakeaway").textContent = item.takeaway;
       homeView.classList.add("hidden");
       readerView.classList.add("active");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function goHome() {
+    function showHome() {
       readerView.classList.remove("active");
       homeView.classList.remove("hidden");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    document.getElementById("backHomeBtn").addEventListener("click", goHome);
-    document.getElementById("goHomeBrand").addEventListener("click", goHome);
+    document.getElementById("backBtn").addEventListener("click", showHome);
+    document.getElementById("brandHome").addEventListener("click", showHome);
+    document.getElementById("startReadingBtn").addEventListener("click", () => {
+      showHome();
+      document.getElementById("indexHeading").scrollIntoView({ behavior: "smooth" });
+    });
 
-    document.querySelectorAll(".nav-pill").forEach(btn => {
+    document.querySelectorAll(".f-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".nav-pill").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".f-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        activeFilter = btn.dataset.filter;
-        goHome();
-        renderTopics();
+        currentCat = btn.dataset.cat;
+        showHome();
+        renderCards();
       });
     });
 
-    document.querySelectorAll(".q-box").forEach(box => {
-      box.addEventListener("click", () => openTopic(Number(box.dataset.open)));
+    document.getElementById("searchBox").addEventListener("input", e => {
+      currentQuery = e.target.value;
+      renderCards();
     });
 
-    document.getElementById("searchInput").addEventListener("input", e => {
-      searchText = e.target.value;
-      renderTopics();
-    });
-    document.getElementById("searchBtn").addEventListener("click", renderTopics);
-
-    renderTopics();
+    renderCards();
   </script>
 </body>
 </html>
