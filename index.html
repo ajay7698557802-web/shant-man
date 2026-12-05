@@ -3,17 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>અજય ની દુનિયા</title>
+  <title>આધ્યાત્મિક દુનિયા — શાંત મન</title>
   <style>
     :root {
-      --bg: #070911;
-      --glass: rgba(18, 23, 42, 0.74);
-      --glass-hover: rgba(28, 35, 62, 0.9);
-      --border: rgba(148, 163, 184, 0.16);
-      --purple: rgba(139, 92, 246, 0.55);
-      --blue: rgba(56, 189, 248, 0.45);
-      --text: #f5f7fc;
-      --muted: #aab6cc;
+      --bg-deep: #060b19;
+      --bg-mid: #0c1733;
+      --card-bg: rgba(11, 21, 46, 0.84);
+      --card-solid: #0d1836;
+      --gold: #f5c451;
+      --gold-bright: #ffe082;
+      --gold-border: rgba(245, 196, 81, 0.48);
+      --gold-glow: rgba(245, 196, 81, 0.24);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -21,434 +23,702 @@
     body {
       min-height: 100vh;
       font-family: system-ui, -apple-system, "Noto Sans Gujarati", sans-serif;
-      background-color: var(--bg);
+      background:
+        radial-gradient(circle at 72% 14%, rgba(251, 191, 36, 0.22), transparent 36%),
+        radial-gradient(circle at 20% 25%, rgba(37, 99, 235, 0.26), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.16), transparent 45%),
+        linear-gradient(180deg, #070d1f 0%, #0a142e 50%, #060a17 100%);
       color: var(--text);
       overflow-x: hidden;
     }
 
-    .aura {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      background:
-        radial-gradient(circle at 18% 16%, rgba(139, 92, 246, 0.28), transparent 44%),
-        radial-gradient(circle at 82% 20%, rgba(37, 99, 235, 0.24), transparent 45%),
-        radial-gradient(circle at 50% 88%, rgba(245, 158, 11, 0.12), transparent 50%);
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 14px 42px;
     }
 
-    .screen {
-      position: relative;
-      z-index: 1;
-      display: none;
-      min-height: 100vh;
-      padding: 24px 16px 56px;
-    }
-
-    .screen.active {
+    /* Top Header */
+    .navbar {
       display: flex;
-      flex-direction: column;
-      justify-content: center;
+      justify-content: space-between;
       align-items: center;
-    }
-
-    .screen.top-align.active {
-      justify-content: flex-start;
-      padding-top: 28px;
-    }
-
-    /* Screen 1: Welcome */
-    .welcome-card {
-      width: 100%;
-      max-width: 680px;
-      text-align: center;
-      background: var(--glass);
-      border: 1px solid rgba(167, 139, 250, 0.34);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-radius: 30px;
-      padding: 38px 26px;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    }
-
-    .lamp-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13.5px;
-      color: #fde68a;
-      background: rgba(245, 158, 11, 0.13);
-      border: 1px solid rgba(251, 191, 36, 0.32);
-      padding: 7px 16px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    .blessing {
-      display: block;
-      font-size: 15.5px;
-      color: #e9d5ff;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: rgba(8, 15, 34, 0.82);
+      border: 1px solid var(--gold-border);
+      border-radius: 20px;
+      padding: 12px 16px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
       margin-bottom: 16px;
-      line-height: 1.7;
     }
 
-    .welcome-title {
-      font-size: clamp(26px, 5vw, 38px);
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .om-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
       font-weight: 800;
-      line-height: 1.4;
-      margin-bottom: 18px;
-      background: linear-gradient(90deg, #ffffff, #ddd6fe, #fde68a, #7dd3fc);
+      color: var(--gold-bright);
+      background: radial-gradient(circle, rgba(245, 196, 81, 0.26), rgba(15, 23, 42, 0.9));
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 0 16px var(--gold-glow);
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #fff6d6, #f5c451);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .compassion-line {
-      font-size: 15.5px;
-      line-height: 1.85;
-      color: #dce4f3;
-      max-width: 540px;
-      margin: 0 auto 28px;
-      padding: 14px 18px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .enter-box {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 100%;
-      max-width: 300px;
-      padding: 16px 26px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, rgba(124, 58, 237, 0.45), rgba(37, 99, 235, 0.38));
-      border: 1px solid rgba(196, 181, 253, 0.48);
-      color: #ffffff;
-      font-size: 18px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 14px 36px rgba(99, 102, 241, 0.34);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-    }
-
-    .enter-box:hover {
-      transform: translateY(-3px);
-      background: linear-gradient(135deg, rgba(139, 92, 246, 0.6), rgba(59, 130, 246, 0.5));
-      box-shadow: 0 18px 44px rgba(124, 58, 237, 0.46);
-    }
-
-    /* Common Inner Container */
-    .box-wrap {
-      width: 100%;
-      max-width: 780px;
-    }
-
-    .top-bar {
+    .nav-pills {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 20px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
-    .back-btn {
-      background: var(--glass);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 10px 16px;
-      border-radius: 14px;
-      font-size: 14px;
+    .nav-pill {
+      background: rgba(15, 26, 54, 0.9);
+      color: #fef3c7;
+      border: 1px solid var(--gold-border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      backdrop-filter: blur(14px);
+      transition: all 0.2s ease;
     }
 
-    .back-btn:hover {
-      border-color: var(--purple);
-      background: var(--glass-hover);
+    .nav-pill:hover, .nav-pill.active {
+      background: linear-gradient(135deg, #f5c451, #d97706);
+      color: #0b1120;
+      border-color: #fde68a;
     }
 
-    .heading-box {
-      background: var(--glass);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 22px 24px;
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      border-radius: 26px;
+      padding: 28px 22px;
       margin-bottom: 18px;
-      backdrop-filter: blur(18px);
+      border: 1.5px solid var(--gold-border);
+      background:
+        radial-gradient(circle at 82% 35%, rgba(251, 191, 36, 0.34), rgba(217, 119, 6, 0.1) 32%, transparent 62%),
+        linear-gradient(135deg, rgba(11, 22, 52, 0.92), rgba(22, 37, 78, 0.86));
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 0 30px rgba(245, 196, 81, 0.12);
+      overflow: hidden;
     }
 
-    .heading-box h2 {
-      font-size: 24px;
-      margin-bottom: 6px;
-    }
-
-    .heading-box p {
-      font-size: 14.5px;
-      color: var(--muted);
-      line-height: 1.75;
-    }
-
-    /* Index List */
-    .index-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .topic-item {
-      display: flex;
-      justify-content: space-between;
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
       align-items: center;
       gap: 16px;
-      background: var(--glass);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 20px 22px;
-      cursor: pointer;
-      backdrop-filter: blur(16px);
-      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
-    .topic-item:hover {
-      transform: translateX(4px);
-      border-color: var(--purple);
-      background: var(--glass-hover);
+    @media (max-width: 640px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
     }
 
-    .topic-num {
-      font-size: 13px;
-      font-weight: 700;
-      color: #93c5fd;
-      margin-bottom: 4px;
-    }
-
-    .topic-num.bhakti-num {
-      color: #fde68a;
-    }
-
-    .topic-title {
-      font-size: 20px;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 4px;
-    }
-
-    .topic-sub {
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.65;
-    }
-
-    .arrow {
-      font-size: 22px;
-      color: #c4b5fd;
-      flex-shrink: 0;
-    }
-
-    /* Reading Screen */
-    .essay-card {
-      background: var(--glass);
-      border: 1px solid rgba(167, 139, 250, 0.28);
-      border-radius: 28px;
-      padding: 28px 24px;
-      backdrop-filter: blur(20px);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
-    }
-
-    .essay-tag {
+    .blessing-chip {
       display: inline-block;
-      font-size: 12.5px;
-      color: #93c5fd;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(125, 211, 252, 0.28);
-      padding: 5px 12px;
+      font-size: 13px;
+      color: #fde68a;
+      background: rgba(245, 196, 81, 0.14);
+      border: 1px solid var(--gold-border);
+      padding: 5px 14px;
       border-radius: 999px;
       margin-bottom: 12px;
     }
 
-    .essay-tag.bhakti-tag {
-      color: #fde68a;
-      background: rgba(245, 158, 11, 0.14);
-      border-color: rgba(251, 191, 36, 0.32);
-    }
-
-    .essay-card h1 {
-      font-size: clamp(24px, 4.5vw, 32px);
-      margin-bottom: 18px;
-      line-height: 1.4;
+    .hero-quote {
+      font-size: clamp(20px, 4vw, 27px);
+      font-weight: 700;
+      line-height: 1.65;
       color: #ffffff;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+      margin-bottom: 14px;
     }
 
-    .essay-card p {
+    .lotus-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--gold);
+      font-size: 18px;
+      margin: 6px 0;
+    }
+
+    .lotus-divider::before, .lotus-divider::after {
+      content: "";
+      height: 1.5px;
+      width: 65px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .halo-emblem {
+      width: 132px;
+      height: 132px;
+      margin: 0 auto;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.35), rgba(245, 158, 11, 0.14) 55%, transparent 72%);
+      border: 2px dashed rgba(245, 196, 81, 0.55);
+      box-shadow: 0 0 40px rgba(245, 196, 81, 0.32);
+      font-size: 56px;
+    }
+
+    /* Search Bar */
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(9, 17, 38, 0.9);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 999px;
+      padding: 6px 8px 6px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    .search-bar input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #ffffff;
+      font-size: 14.5px;
+      min-width: 0;
+    }
+
+    .search-bar input::placeholder { color: #94a3b8; }
+
+    .search-btn {
+      background: linear-gradient(135deg, #fde047, #eab308);
+      color: #0f172a;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 20px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* 6 Icon Boxes Grid */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 720px) {
+      .quick-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .q-box {
+      background: linear-gradient(180deg, rgba(16, 30, 66, 0.92), rgba(9, 17, 38, 0.94));
+      border: 1.5px solid var(--gold-border);
+      border-radius: 18px;
+      padding: 14px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .q-box:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold-bright);
+      box-shadow: 0 10px 24px var(--gold-glow);
+    }
+
+    .q-icon {
+      font-size: 26px;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .q-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.35;
+    }
+
+    /* Section Title */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .sec-head h2 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .sec-line {
+      height: 1.5px;
+      width: 60px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+
+    .sec-line.right {
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    /* 3 Topic Cards */
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 760px) {
+      .topics-grid { grid-template-columns: 1fr; }
+    }
+
+    .t-card {
+      position: relative;
+      border-radius: 22px;
+      padding: 18px;
+      border: 1.5px solid var(--gold-border);
+      background: linear-gradient(165deg, rgba(16, 31, 68, 0.94), rgba(8, 15, 34, 0.96));
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .t-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-bright);
+    }
+
+    .t-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fde68a;
+      background: rgba(245, 196, 81, 0.14);
+      border: 1px solid var(--gold-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .t-card h3 {
+      font-size: 21px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .t-card p {
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: #dbeafe;
+    }
+
+    .t-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .read-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      color: #0b1120;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .t-art {
+      font-size: 32px;
+      filter: drop-shadow(0 0 10px rgba(245, 196, 81, 0.4));
+    }
+
+    /* Bottom Quote Banner */
+    .bottom-quote {
+      text-align: center;
+      padding: 22px 18px;
+      border-radius: 24px;
+      border: 1.5px solid var(--gold-border);
+      background:
+        radial-gradient(circle at 20% 70%, rgba(244, 114, 182, 0.16), transparent 40%),
+        radial-gradient(circle at 80% 30%, rgba(251, 191, 36, 0.16), transparent 45%),
+        rgba(9, 17, 38, 0.9);
+      margin-bottom: 16px;
+    }
+
+    .bottom-quote p {
+      font-size: clamp(17px, 3.5vw, 22px);
+      font-weight: 700;
+      line-height: 1.65;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .om-footer {
+      color: var(--gold-bright);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    /* Footer */
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: rgba(7, 13, 29, 0.92);
+      border: 1px solid var(--gold-border);
+      border-radius: 20px;
+      padding: 14px 18px;
+    }
+
+    .f-left strong {
+      display: block;
+      font-size: 16px;
+      color: var(--gold-bright);
+    }
+
+    .f-left span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .jsk-btn {
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: none;
+    }
+
+    /* Reader View */
+    .reader-view {
+      display: none;
+    }
+    .reader-view.active {
+      display: block;
+    }
+    .home-view.hidden {
+      display: none;
+    }
+
+    .reader-card {
+      background: rgba(11, 21, 46, 0.92);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 26px;
+      padding: 26px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .back-home {
+      background: rgba(15, 26, 54, 0.95);
+      color: #fde68a;
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 16px;
+    }
+
+    .reader-card h1 {
+      font-size: clamp(24px, 4.5vw, 32px);
+      color: #ffffff;
+      margin: 10px 0 18px;
+    }
+
+    .reader-card p {
       font-size: 17px;
       line-height: 2;
-      color: #e4eaf6;
-      margin-bottom: 18px;
+      color: #e2e8f0;
+      margin-bottom: 16px;
       text-indent: 14px;
     }
 
-    .memory-note {
-      margin-top: 22px;
-      padding: 18px 20px;
+    .reader-note {
+      margin-top: 18px;
+      padding: 16px 18px;
       border-radius: 18px;
-      background: linear-gradient(135deg, rgba(139, 92, 246, 0.16), rgba(56, 189, 248, 0.12));
-      border: 1px solid rgba(196, 181, 253, 0.3);
-      color: #f3e8ff;
+      background: rgba(245, 196, 81, 0.12);
+      border: 1px solid var(--gold-border);
+      color: #fef3c7;
       font-size: 16px;
       line-height: 1.85;
-    }
-
-    .bhakti-note {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(139, 92, 246, 0.14));
-      border-color: rgba(251, 191, 36, 0.32);
-      color: #fef3c7;
     }
   </style>
 </head>
 <body>
-  <div class="aura"></div>
-
-  <!-- 1. Bhakti & Compassion Welcome Screen -->
-  <section class="screen active" id="screen-welcome">
-    <div class="welcome-card">
-      <div class="lamp-badge">🪔 શ્રદ્ધા • કરુણા • શાંતિ</div>
-      <span class="blessing">ભગવાન તમારી મનોકામના પૂર્ણ કરે</span>
-      <h1 class="welcome-title">અજય ની દુનિયા માં તમારું હાર્દિક સ્વાગત છે</h1>
-      <p class="compassion-line">
-        જ્યાં શબ્દો ઓછા અને શ્રદ્ધા ઊંડી હોય, જ્યાં અશાંત મનને એક હળવો દીવો અને શાંત સાથ મળે — એવી આ શાંતિની દુનિયામાં તમારું સ્વાગત છે.
-      </p>
-      <button type="button" class="enter-box" id="btn-enter">
-        <span>અંદર આવો</span>
-        <span>→</span>
-      </button>
-    </div>
-  </section>
-
-  <!-- 2. Anukramanika (Index) Screen -->
-  <section class="screen top-align" id="screen-index">
-    <div class="box-wrap">
-      <div class="top-bar">
-        <button type="button" class="back-btn" id="btn-back-welcome">← સ્વાગત પાનું</button>
+  <div class="wrap">
+    <!-- Top Bar -->
+    <header class="navbar">
+      <div class="brand" id="goHomeBrand">
+        <div class="om-icon">ॐ</div>
+        <div class="brand-title">આધ્યાત્મિક દુનિયા</div>
       </div>
 
-      <div class="heading-box">
-        <h2>અનુક્રમણિકા</h2>
-        <p>હૃદયને શાંત કરે અને સમજણ જગાડે તેવા વિષયો — જેમ-જેમ નવા વિષયો આવશે તેમ અહીં ઉમેરાતા જશે.</p>
+      <div class="nav-pills">
+        <button type="button" class="nav-pill active" data-filter="all">બધા વિષય</button>
+        <button type="button" class="nav-pill" data-filter="childhood">બાળપણ</button>
+        <button type="button" class="nav-pill" data-filter="bhakti">ભક્તિ</button>
+        <button type="button" class="nav-pill" data-filter="gyan">જ્ઞાન / અઘોર</button>
       </div>
+    </header>
 
-      <div class="index-list">
-        <div class="topic-item" id="open-childhood">
+    <!-- HOME VIEW -->
+    <div class="home-view" id="homeView">
+      <!-- Hero Banner -->
+      <section class="hero">
+        <div class="hero-grid">
           <div>
-            <div class="topic-num">વિષય • 01 • બાળપણ</div>
-            <div class="topic-title">આપણું બાળપણ</div>
-            <div class="topic-sub">નિર્દોષ દિવસો, રમતો, સાંજની હવા અને મનની એ સરળ ખુશી...</div>
+            <div class="blessing-chip">🪔 ભગવાન તમારી મનોકામના પૂર્ણ કરે</div>
+            <div class="hero-quote">
+              “ મન શાંત હોય તો જીવનમાં સુખ આવે, અને મન શુદ્ધ હોય તો જીવનમાં પ્રકાશ આવે. ”
+            </div>
+            <div class="lotus-divider">🪷</div>
           </div>
-          <div class="arrow">→</div>
-        </div>
-
-        <div class="topic-item" id="open-compassion">
           <div>
-            <div class="topic-num bhakti-num">વિષય • 02 • સાચી ભક્તિ</div>
-            <div class="topic-title">હૃદયની શાંત પ્રાર્થના</div>
-            <div class="topic-sub">મૌન સમર્પણ, અંદરની શાંતિ અને પ્રભુ પરનો નિર્મળ વિશ્વાસ...</div>
+            <div class="halo-emblem" aria-hidden="true">🕉️</div>
           </div>
-          <div class="arrow">→</div>
         </div>
+      </section>
+
+      <!-- Search Bar -->
+      <div class="search-bar">
+        <span>🔍</span>
+        <input type="search" id="searchInput" placeholder="અહીં શોધો... (જેમ કે બાળપણ, ભક્તિ, જ્ઞાન વગેરે)" />
+        <button type="button" class="search-btn" id="searchBtn">શોધો</button>
       </div>
+
+      <!-- 6 Spiritual Category Boxes -->
+      <section class="quick-grid">
+        <div class="q-box" data-open="2">
+          <span class="q-icon">📖</span>
+          <span class="q-label">વાંચનની આરતી</span>
+        </div>
+        <div class="q-box" data-open="2">
+          <span class="q-icon">🎵</span>
+          <span class="q-label">ભજન સંકલન</span>
+        </div>
+        <div class="q-box" data-open="1">
+          <span class="q-icon">🪔</span>
+          <span class="q-label">યાદોની કથા</span>
+        </div>
+        <div class="q-box" data-open="2">
+          <span class="q-icon">ॐ</span>
+          <span class="q-label">મંત્ર જાપ</span>
+        </div>
+        <div class="q-box" data-open="3">
+          <span class="q-icon">🛕</span>
+          <span class="q-label">અઘોર દર્શન</span>
+        </div>
+        <div class="q-box" data-open="3">
+          <span class="q-icon">🧘</span>
+          <span class="q-label">પ્રેરણાદાયક વિચાર</span>
+        </div>
+      </section>
+
+      <!-- Vishay Suchi -->
+      <div class="sec-head">
+        <span class="sec-line"></span>
+        <h2>🪷 વિષય સૂચિ 🪷</h2>
+        <span class="sec-line right"></span>
+      </div>
+
+      <section class="topics-grid" id="topicsGrid"></section>
+
+      <!-- Bottom Quote -->
+      <section class="bottom-quote">
+        <p>“સાચો સુખ એ છે, મનમાં શાંતિ અને જીવનમાં ભગવાનનો સાથ.”</p>
+        <div class="om-footer">॥ ॐ ॥</div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="f-left">
+          <strong>🪷 આધ્યાત્મિક દુનિયા</strong>
+          <span>આત્માની શાંતિ માટે...</span>
+        </div>
+        <button type="button" class="jsk-btn">💛 જય શ્રી કૃષ્ણ</button>
+      </footer>
     </div>
-  </section>
 
-  <!-- 3A. Childhood Story Screen -->
-  <section class="screen top-align" id="screen-childhood">
-    <div class="box-wrap">
-      <div class="top-bar">
-        <button type="button" class="back-btn" id="btn-back-index-1">← અનુક્રમણિકા</button>
-      </div>
-
-      <article class="essay-card">
-        <span class="essay-tag">અનુક્રમણિકા • આપણું બાળપણ</span>
-        <h1>આપણું બાળપણ</h1>
-
-        <p>
-          આંખો સહેજ બંધ કરીએ અને સમયને થોડો પાછળ ફેરવીએ, તો એક એવી દુનિયા દેખાય છે જ્યાં ઘડિયાળના કાંટાની દોડ નહોતી, કાલે શું થશે તેની ચિંતા નહોતી, અને મન પર કોઈ અદ્રશ્ય ભાર પણ નહોતો. એ હતું આપણું બાળપણ — જ્યાં નાની-નાની વાતોમાં આખું આકાશ સમાઈ જતું.
-        </p>
-
-        <p>
-          સવાર પડતાં જ જાણે નવી રમતનો દરવાજો ખૂલી જતો. કોઈને જીતવાની કે હારવાની મોટી ગણતરી નહીં, બસ સાથે રમવાની મજા, દોડવાની હળવાશ, અને થાકીને પડ્યા પછી પણ ફરી ઊભા થવાની સહજ હિંમત. તડકો હોય કે છાંયડો, દરેક ઋતુમાં પોતાનો એક અલગ રંગ હતો.
-        </p>
-
-        <p>
-          વરસાદના પહેલા છાંટા પડે ત્યારે માટીની જે સોડમ આવતી, કાગળની હોડી પાણીમાં તરતી મૂકતા જે આંખો ચમકતી, અને સાંજ પડતાં ઘરના આંગણામાં કે અગાસી પર બેસીને ચાલતી નિખાલસ વાતો — એ બધું આજે યાદ આવે ત્યારે જાણે અંદર ક્યાંક ઠંડો પવન વાય છે.
-        </p>
-
-        <p>
-          બાળપણમાં દુઃખ પણ આવતું, નારાજગી પણ થતી, પણ એ લાંબો સમય ટકતી નહીં. થોડી વારમાં એક હળવું સ્મિત કે કોઈ નાની વાત બધું ભૂંસી નાખતી. કદાચ એટલે જ મોટા થયા પછી જ્યારે મન ભારે થાય છે, ત્યારે આપણે ફરી એ જ સરળતાને શોધીએ છીએ.
-        </p>
-
-        <p>
-          આપણું બાળપણ ક્યાંય ગયું નથી — એ બસ આપણી અંદર શાંતિના એક ખૂણામાં સંતાઈને બેઠું છે. થોડી ક્ષણ શાંત થઈને બેસીએ, તો એ જ નાનકડું બાળક ફરી હાથ પકડીને કહે છે કે શ્વાસ લો, બધું ધીમે-ધીમે સરળ થઈ જશે.
-        </p>
-
-        <div class="memory-note">
-          થોડી વાર શાંત રહીને વિચારો — તમારા બાળપણની કઈ એક નાની યાદ આજે પણ તમારા ચહેરા પર હળવું સ્મિત લાવી દે છે?
-        </div>
+    <!-- READER VIEW -->
+    <div class="reader-view" id="readerView">
+      <button type="button" class="back-home" id="backHomeBtn">← મુખ્ય પાનું (વિષય સૂચિ)</button>
+      <article class="reader-card">
+        <span class="t-badge" id="rBadge"></span>
+        <h1 id="rTitle"></h1>
+        <div id="rBody"></div>
+        <div class="reader-note" id="rNote"></div>
       </article>
     </div>
-  </section>
-
-  <!-- 3B. Bhakti Prayer Screen -->
-  <section class="screen top-align" id="screen-compassion">
-    <div class="box-wrap">
-      <div class="top-bar">
-        <button type="button" class="back-btn" id="btn-back-index-2">← અનુક્રમણિકા</button>
-      </div>
-
-      <article class="essay-card">
-        <span class="essay-tag bhakti-tag">અનુક્રમણિકા • હૃદયની શાંત પ્રાર્થના</span>
-        <h1>હૃદયની શાંત પ્રાર્થના</h1>
-
-        <p>
-          ભક્તિનો સાચો અર્થ ફક્ત હાથ જોડીને ઊભા રહેવું નથી, પણ અંદર ઊઠતી અશાંતિને શાંત કરીને પ્રભુના ચરણોમાં મનને સ્થિર કરવું છે. જ્યારે શબ્દો થાકી જાય અને વિચારોનો ભાર વધે, ત્યારે મૌન રહીને અંદરનો દીવો પ્રગટાવવો એ જ સાચી પ્રાર્થના છે.
-        </p>
-
-        <p>
-          આ દુનિયામાં ઘણા લોકો અંદરથી થાકેલા અને બોજ હેઠળ દબાયેલા હોય છે. થોડી ક્ષણ આંખો બંધ કરીને શ્વાસ પર ધ્યાન આપીએ, તો સમજાય છે કે દરેક તણાવનો ભાર આપણે એકલાએ માથે ઉપાડવાની જરૂર નથી.
-        </p>
-
-        <p>
-          જે પરમ તત્ત્વ સર્વત્ર વસે છે, તેના પર વિશ્વાસ રાખીને મનને હળવું અને નિર્મળ રાખવું — એ જ ભક્તિની સાચી મીઠાશ છે.
-        </p>
-
-        <div class="memory-note bhakti-note">
-          પ્રભુ, મારા મનને શાંતિ, વિશ્વાસ અને સ્થિરતા આપજે — જેથી દરેક પળમાં અંદરથી હળવાશ અનુભવાય.
-        </div>
-      </article>
-    </div>
-  </section>
+  </div>
 
   <script>
-    const screens = {
-      welcome: document.getElementById("screen-welcome"),
-      index: document.getElementById("screen-index"),
-      childhood: document.getElementById("screen-childhood"),
-      compassion: document.getElementById("screen-compassion")
-    };
+    const TOPICS = [
+      {
+        id: 1,
+        cat: "childhood",
+        badge: "વિષય • 01 • બાળપણ",
+        title: "આપણું બાળપણ",
+        sub: "નિર્દોષ દિવસો, રમતો, સાંજની હવા અને મનની એ સરળ ખુશી...",
+        art: "🌅",
+        paragraphs: [
+          "આંખો સહેજ બંધ કરીએ અને સમયને થોડો પાછળ ફેરવીએ, તો એક એવી દુનિયા દેખાય છે જ્યાં ઘડિયાળના કાંટાની દોડ નહોતી, કાલે શું થશે તેની ચિંતા નહોતી, અને મન પર કોઈ અદ્રશ્ય ભાર પણ નહોતો. એ હતું આપણું બાળપણ — જ્યાં નાની-નાની વાતોમાં આખું આકાશ સમાઈ જતું.",
+          "સવાર પડતાં જ જાણે નવી રમતનો દરવાજો ખૂલી જતો. કોઈને જીતવાની કે હારવાની મોટી ગણતરી નહીં, બસ સાથે રમવાની મજા, દોડવાની હળવાશ, અને થાકીને પડ્યા પછી પણ ફરી ઊભા થવાની સહજ હિંમત.",
+          "વરસાદના પહેલા છાંટા પડે ત્યારે માટીની જે સોડમ આવતી, કાગળની હોડી પાણીમાં તરતી મૂકતા જે આંખો ચમકતી, અને સાંજ પડતાં ઘરના આંગણામાં ચાલતી નિખાલસ વાતો — એ બધું આજે યાદ આવે ત્યારે જાણે અંદર ક્યાંક ઠંડો પવન વાય છે.",
+          "આપણું બાળપણ ક્યાંય ગયું નથી — એ બસ આપણી અંદર શાંતિના એક ખૂણામાં સંતાઈને બેઠું છે. થોડી ક્ષણ શાંત થઈને બેસીએ, તો એ જ નાનકડું બાળક ફરી હાથ પકડીને કહે છે કે શ્વાસ લો, બધું ધીમે-ધીમે સરળ થઈ જશે."
+        ],
+        note: "થોડી વાર શાંત રહીને વિચારો — તમારા બાળપણની કઈ એક નાની યાદ આજે પણ તમારા ચહેરા પર હળવું સ્મિત લાવી દે છે?"
+      },
+      {
+        id: 2,
+        cat: "bhakti",
+        badge: "વિષય • 02 • સાચી ભક્તિ",
+        title: "હૃદયની શાંત પ્રાર્થના",
+        sub: "મનને સમર્પણ, અંદરની શાંતિ અને પ્રભુ પરનો નિર્મળ વિશ્વાસ...",
+        art: "🪔",
+        paragraphs: [
+          "ભક્તિનો સાચો અર્થ ફક્ત હાથ જોડીને ઊભા રહેવું નથી, પણ અંદર ઊઠતી અશાંતિને શાંત કરીને પ્રભુના ચરણોમાં મનને સ્થિર કરવું છે. જ્યારે શબ્દો થાકી જાય અને વિચારોનો ભાર વધે, ત્યારે મૌન રહીને અંદરનો દીવો પ્રગટાવવો એ જ સાચી પ્રાર્થના છે.",
+          "આ દુનિયામાં ઘણા લોકો અંદરથી થાકેલા અને બોજ હેઠળ દબાયેલા હોય છે. થોડી ક્ષણ આંખો બંધ કરીને શ્વાસ પર ધ્યાન આપીએ, તો સમજાય છે કે દરેક તણાવનો ભાર આપણે એકલાએ માથે ઉપાડવાની જરૂર નથી.",
+          "જે પરમ તત્ત્વ સર્વત્ર વસે છે, તેના પર વિશ્વાસ રાખીને મનને હળવું અને નિર્મળ રાખવું — એ જ ભક્તિની સાચી મીઠાશ છે."
+        ],
+        note: "પ્રભુ, મારા મનને શાંતિ, વિશ્વાસ અને સ્થિરતા આપજે — જેથી દરેક પળમાં અંદરથી હળવાશ અનુભવાય."
+      },
+      {
+        id: 3,
+        cat: "gyan",
+        badge: "વિષય • 03 • જીવન દર્શન",
+        title: "જ્ઞાનની વાતો અને સ્થિર મન",
+        sub: "ભય અને ભેદભાવથી પર જઈને અંદરની શાંત સમજણ તરફ...",
+        art: "🌳",
+        paragraphs: [
+          "જ્યારે મન બહારની દોડધામમાં અટવાઈ જાય છે, ત્યારે નાની વાત પણ મોટો બોજ બની જાય છે. પરંતુ જ્યારે અંદર સમજણ અને સાક્ષીભાવ જાગે છે, ત્યારે જીવનના દરેક તડકા-છાંયડાને શાંતિથી જોવાની શક્તિ મળે છે.",
+          "અઘોર અને આધ્યાત્મિક દર્શનનો સરળ સાર એ જ છે કે મનને ડર, અહંકાર અને વ્યર્થ ચિંતાઓથી મુક્ત રાખવું. જે વસ્તુ આપણા હાથમાં નથી તેની સામે લડવાને બદલે અંદરથી શાંત અને સ્થિર રહેવું એ જ સાચું જ્ઞાન છે.",
+          "દરરોજ થોડી મિનિટો મૌન રહીને પોતાની અંદર ડોકિયું કરીએ, તો સમજાય છે કે સાચી શાંતિ બહાર નહીં, આપણી જ અંદર વસેલી છે."
+        ],
+        note: "આજનો બોધ: બહારની દુનિયા બદલાય કે ન બદલાય, અંદરનું મન શાંત રાખવું આપણા પોતાના હાથમાં છે."
+      }
+    ];
 
-    function showScreen(name) {
-      Object.values(screens).forEach(s => s.classList.remove("active"));
-      screens[name].classList.add("active");
+    let activeFilter = "all";
+    let searchText = "";
+
+    const topicsGrid = document.getElementById("topicsGrid");
+    const homeView = document.getElementById("homeView");
+    const readerView = document.getElementById("readerView");
+
+    function renderTopics() {
+      const q = searchText.trim().toLowerCase();
+      const list = TOPICS.filter(t => {
+        const okCat = activeFilter === "all" || t.cat === activeFilter;
+        const okQ = !q || t.title.toLowerCase().includes(q) || t.sub.toLowerCase().includes(q) || t.paragraphs.join(" ").toLowerCase().includes(q);
+        return okCat && okQ;
+      });
+
+      topicsGrid.innerHTML = list.map(t => `
+        <article class="t-card" data-id="${t.id}">
+          <div>
+            <span class="t-badge">${t.badge}</span>
+            <h3>${t.title}</h3>
+            <p>${t.sub}</p>
+          </div>
+          <div class="t-bottom">
+            <button type="button" class="read-pill">વાંચો હવે →</button>
+            <span class="t-art">${t.art}</span>
+          </div>
+        </article>
+      `).join("") || `<p style="color:#fde68a;">કોઈ વિષય મળ્યો નથી.</p>`;
+
+      topicsGrid.querySelectorAll(".t-card").forEach(card => {
+        card.addEventListener("click", () => openTopic(Number(card.dataset.id)));
+      });
+    }
+
+    function openTopic(id) {
+      const item = TOPICS.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById("rBadge").textContent = item.badge;
+      document.getElementById("rTitle").textContent = item.title;
+      document.getElementById("rBody").innerHTML = item.paragraphs.map(p => `<p>${p}</p>`).join("");
+      document.getElementById("rNote").textContent = item.note;
+      homeView.classList.add("hidden");
+      readerView.classList.add("active");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    document.getElementById("btn-enter").addEventListener("click", () => showScreen("index"));
-    document.getElementById("btn-back-welcome").addEventListener("click", () => showScreen("welcome"));
-    document.getElementById("open-childhood").addEventListener("click", () => showScreen("childhood"));
-    document.getElementById("open-compassion").addEventListener("click", () => showScreen("compassion"));
-    document.getElementById("btn-back-index-1").addEventListener("click", () => showScreen("index"));
-    document.getElementById("btn-back-index-2").addEventListener("click", () => showScreen("index"));
+    function goHome() {
+      readerView.classList.remove("active");
+      homeView.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("backHomeBtn").addEventListener("click", goHome);
+    document.getElementById("goHomeBrand").addEventListener("click", goHome);
+
+    document.querySelectorAll(".nav-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        goHome();
+        renderTopics();
+      });
+    });
+
+    document.querySelectorAll(".q-box").forEach(box => {
+      box.addEventListener("click", () => openTopic(Number(box.dataset.open)));
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchText = e.target.value;
+      renderTopics();
+    });
+    document.getElementById("searchBtn").addEventListener("click", renderTopics);
+
+    renderTopics();
   </script>
 </body>
 </html>
